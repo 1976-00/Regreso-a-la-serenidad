@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regresa a tu serenidad</title>
+
+  <!-- Tipografía moderna Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 50%, #064e3b 100%);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-teal: #2dd4bf;
+      --accent-teal-glow: rgba(45, 212, 191, 0.4);
+      --accent-indigo: #818cf8;
+      --card-bg: rgba(30, 41, 59, 0.45);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.35);
+      --glass-blur: blur(20px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 550px;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 40px 30px;
+      box-shadow: var(--card-shadow);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeIn 0.6s ease;
+      text-align: center;
+    }
+
+    .active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .big {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 24px 0;
+      line-height: 1.5;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      margin-top: 10px;
+    }
+
+    button {
+      font-family: inherit;
+      padding: 16px 24px;
+      border-radius: 16px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #0d9488 100%);
+      color: #0f172a;
+    }
+
+    button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px var(--accent-teal-glow);
+      filter: brightness(1.1);
+    }
+
+    button.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    button.secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    button.emotion-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      text-align: left;
+      justify-content: flex-start;
+      font-size: 17px;
+    }
+
+    button.emotion-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-indigo);
+      transform: translateX(6px);
+    }
+
+    .timer {
+      font-size: 64px;
+      font-weight: 800;
+      margin: 20px 0;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -2px;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    }
+
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .navigation-buttons button {
+      flex: 1;
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 16px;
+      resize: none;
+      margin-bottom: 24px;
+      transition: all 0.3s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 2px var(--accent-teal-glow);
+    }
+
+    /* Elemento de respiración animado */
+    .breathing-circle-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 24px 0;
+      height: 160px;
+    }
+
+    .breathing-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-teal) 0%, rgba(13, 148, 136, 0.4) 100%);
+      box-shadow: 0 0 30px var(--accent-teal-glow);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+    }
+
+    .breathing-circle.inhale {
+      transform: scale(1.3);
+      box-shadow: 0 0 45px rgba(45, 212, 191, 0.7);
+    }
+
+    .breathing-circle.exhale {
+      transform: scale(0.85);
+      box-shadow: 0 0 15px rgba(45, 212, 191, 0.2);
+    }
+
+    .tool-instruction-list {
+      text-align: left;
+      margin: 20px 0 30px 0;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tool-instruction-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.4s ease;
+    }
+
+    .tool-instruction-item:last-child {
+      border-bottom: none;
+    }
+
+    .tool-instruction-label {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .tool-instruction-duration {
+      font-size: 14px;
+      color: var(--accent-teal);
+      background: rgba(45, 212, 191, 0.1);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: all 0.4s ease;
+    }
+
+    /* Estilos para el paso activo de la guía de enfado */
+    .tool-instruction-item.active-step {
+      border: 1px solid var(--accent-teal);
+      background: rgba(45, 212, 191, 0.08);
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(45, 212, 191, 0.15);
+      animation: pulseBorder 2s infinite ease-in-out;
+    }
+
+    .tool-instruction-item.active-step .tool-instruction-duration {
+      background: var(--accent-teal);
+      color: #0f172a;
+    }
+
+    @keyframes pulseBorder {
+
+      0%,
+      100% {
+        border-color: rgba(45, 212, 191, 0.3);
+      }
+
+      50% {
+        border-color: rgba(45, 212, 191, 1);
+      }
+    }
+
+    .proceed-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .proceed-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .proceed-card-text {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .proceed-card button {
+      padding: 10px 18px;
+      font-size: 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    /* Evaluador */
+    .eval-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .eval-buttons button {
+      font-size: 16px;
+      padding: 20px 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .eval-buttons {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    /* Tarjetas del Historial */
+    .history-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .history-card-emotion {
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-card-date {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .history-card-mood {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mood-better {
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--accent-teal);
+    }
+
+    .mood-same {
+      background: rgba(129, 140, 248, 0.15);
+      color: var(--accent-indigo);
+    }
+
+    .mood-worse {
+      background: rgba(251, 113, 133, 0.15);
+      color: var(--accent-coral);
+    }
+
+    .history-card-notes {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.35);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 3px solid var(--accent-indigo);
+      font-style: italic;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    .no-history {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    #history-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #history-list::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+    }
+
+    #history-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    #history-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Animación de entrada suave de frases */
+    .fade-in-text {
+      animation: fadeInText 0.8s ease forwards;
+    }
+
+    @keyframes fadeInText {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- PANTALLA 0 IDIOMA -->
+    <div id="lang" class="screen active">
+      <h1 data-i18n="lang_title">Regresa a tu serenidad</h1>
+      <p data-i18n="lang_subtitle">Selecciona tu idioma / Select your language</p>
+      <div class="btn-group">
+        <button class="primary" onclick="setLang('es')">🇪🇸 Español</button>
+        <button class="secondary" onclick="setLang('en')">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="screen">
+      <h1 data-i18n="home_title">¿Qué está pasando ahora en ti?</h1>
+
+      <div class="btn-group">
+        <button class="emotion-btn" onclick="goIntro('anxiety')" data-i18n="emo_anxiety">😟 Estoy preocupado /
+          ansioso</button>
+        <button class="emotion-btn" onclick="goIntro('anger')" data-i18n="emo_anger">😠 Estoy enfadado /
+          irritado</button>
+        <button class="emotion-btn" onclick="goIntro('sad')" data-i18n="emo_sad">😔 Estoy triste / desanimado</button>
+        <button class="emotion-btn" onclick="goIntro('overload')" data-i18n="emo_overload">🤯 Estoy saturado /
+          bloqueado</button>
+      </div>
+
+      <p class="big" data-i18n="home_stabilize">TÓMATE 3 MINUTOS PARA ESTABILIZARTE</p>
+
+      <button class="secondary"
+        style="margin: 20px auto 0 auto; padding: 10px 16px; font-size: 14px; border-radius: 12px;"
+        onclick="viewHistory()" data-i18n="home_history">📜 Ver Historial</button>
+    </div>
+
+    <!-- INTRO STOP -->
+    <div id="intro" class="screen">
+      <h1 data-i18n="intro_title">🛑 STOP</h1>
+      <p class="big" data-i18n="intro_subtitle">DEDÍCATE UNOS MINUTOS PARA HACER UNA PAUSA</p>
+      <button class="primary" style="margin: 0 auto;" onclick="startSTOP()" data-i18n="intro_btn_start">▶
+        Empezar</button>
+    </div>
+
+    <!-- STOP FLOW -->
+    <div id="stop" class="screen">
+      <h1 id="phaseTitle"></h1>
+
+      <!-- Guía de respiración animada -->
+      <div id="breathingGuide" class="breathing-circle-container" style="display: none;">
+        <div id="breathingCircle" class="breathing-circle inhale">Inhala</div>
+      </div>
+
+      <div class="timer" id="timer">00:00</div>
+      <p id="phaseText"></p>
+
+      <div class="navigation-buttons">
+        <button class="secondary" onclick="prev()" data-i18n="btn_prev">⬅ Anterior</button>
+        <button class="primary" onclick="next()" data-i18n="btn_next">▶ Siguiente</button>
+      </div>
+    </div>
+
+    <!-- P (CIERRE STOP) -->
+    <div id="proceed" class="screen">
+      <h1 data-i18n="proceed_title">🚶 P - PROSIGUE</h1>
+      <p data-i18n="proceed_subtitle">Elige tu siguiente paso:</p>
+
+      <div class="proceed-cards">
+        <div class="proceed-card">
+          <span class="proceed-card-text" data-i18n="proceed_option1">1. VUELVE A TU DÍA</span>
+          <button class="secondary" onclick="finish()" data-i18n="btn_finish">⏹ Finalizar</button>
+        </div>
+        <div class="proceed-card">
+          <span class="proceed-card-text" data-i18n="proceed_option2">2. PRACTICA LA SIGUIENTE HERRAMIENTA</span>
+          <button class="primary" onclick="continueFlow()" data-i18n="btn_continue">▶ Continuar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL ANSIEDAD - PASO 1: Descarga mental -->
+    <div id="tool-anxiety" class="screen">
+      <h1 data-i18n="anxiety_title">Descarga mental</h1>
+      <p data-i18n="anxiety_subtitle">¿Qué te preocupa exactamente?</p>
+      <textarea data-i18n-placeholder="anxiety_placeholder"
+        placeholder="Escribe aquí tus pensamientos y preocupaciones..."></textarea>
+      <button class="primary" style="width: 100%" onclick="goAnxietyControl()"
+        data-i18n="btn_continuar">Continuar</button>
+    </div>
+
+    <!-- TOOL ANSIEDAD - PASO 2: Locus de control -->
+    <div id="tool-anxiety-control" class="screen">
+      <h1 data-i18n="anxiety_control_title">Locus de control</h1>
+      <p data-i18n="anxiety_control_subtitle">¿Depende de ti o no depende de ti?</p>
+      <div class="btn-group">
+        <button class="emotion-btn" onclick="goAnxietyDecision(true)" data-i18n="anxiety_btn_yes">👉 Depende de
+          mí</button>
+        <button class="emotion-btn" onclick="goAnxietyDecision(false)" data-i18n="anxiety_btn_no">👉 No depende de
+          mí</button>
+      </div>
+    </div>
+
+    <!-- TOOL ANSIEDAD - PASO 3A: Depende de mí -->
+    <div id="tool-anxiety-depends" class="screen">
+      <h1 data-i18n="anxiety_depends_title">Acción mínima</h1>
+      <p data-i18n="anxiety_depends_subtitle">Anota la acción más pequeña que podrías dar hoy:</p>
+      <textarea data-i18n-placeholder="anxiety_depends_placeholder"
+        placeholder="Anota aquí la acción más pequeña que podrías dar hoy..."></textarea>
+      <p class="big"
+        style="color: var(--text-main); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin: 10px 0 24px 0;"
+        data-i18n="anxiety_depends_cta">
+        ¡Pasa a la acción. Hazlo!
+      </p>
+      <button class="primary" style="width: 100%" onclick="goEval()" data-i18n="btn_continuar">Continuar</button>
+    </div>
+
+    <!-- TOOL ANSIEDAD - PASO 3B: No depende de mí -->
+    <div id="tool-anxiety-independent" class="screen">
+      <p style="font-weight: 600; color: var(--text-muted); margin-bottom: 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;"
+        data-i18n="anxiety_independent_title">
+        Reflexiona:
+      </p>
+      <p class="big" style="font-style: italic; color: var(--text-main); margin-top: 0; margin-bottom: 28px;"
+        data-i18n="anxiety_independent_subtitle">
+        "Quizá por ahora solo puedas aceptar la situación y dejarla ir."
+      </p>
+
+      <p style="font-weight: 600; color: var(--text-muted); margin-bottom: 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;"
+        data-i18n="anxiety_independent_label1">
+        Repite para ti:
+      </p>
+      <div class="tool-instruction-list"
+        style="text-align: center; padding: 20px; border-color: rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.015); margin-bottom: 28px;">
+        <p style="color: var(--text-main); font-size: 18px; font-weight: 600; margin-bottom: 0; font-style: italic; line-height: 1.5;"
+          data-i18n="anxiety_independent_mantra">
+          "Suelto lo que no puedo controlar y elijo proteger mi paz."
+        </p>
+      </div>
+
+      <p style="font-weight: 600; color: var(--text-muted); margin-bottom: 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;"
+        data-i18n="anxiety_independent_label2">
+        Actúa:
+      </p>
+      <p class="big"
+        style="color: var(--text-main); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0; margin-bottom: 30px;"
+        data-i18n="anxiety_independent_cta">
+        ¡Céntrate en lo que depende de ti!
+      </p>
+
+      <button class="primary" style="width: 100%" onclick="goEval()" data-i18n="btn_continuar">Continuar</button>
+    </div>
+
+    <!-- TOOL ENFADO -->
+    <div id="tool-anger" class="screen">
+      <h1 data-i18n="anger_title">Pausa corporal</h1>
+      <p data-i18n="anger_subtitle">Realiza estas pausas corporales para soltar la tensión acumulada:</p>
+
+      <div class="tool-instruction-list">
+        <div id="anger-step-0" class="tool-instruction-item">
+          <span class="tool-instruction-label" data-i18n="anger_step_0">Mueve y suelta la mandíbula</span>
+          <span class="tool-instruction-duration">20s</span>
+        </div>
+        <div id="anger-step-1" class="tool-instruction-item">
+          <span class="tool-instruction-label" data-i18n="anger_step_1">Mueve y relaja los hombros</span>
+          <span class="tool-instruction-duration">20s</span>
+        </div>
+        <div id="anger-step-2" class="tool-instruction-item">
+          <span class="tool-instruction-label" data-i18n="anger_step_2">Aprieta las manos fuerte y suelta</span>
+          <span class="tool-instruction-duration">20s</span>
+        </div>
+        <div id="anger-step-3" class="tool-instruction-item">
+          <span class="tool-instruction-label" data-i18n="anger_step_3">Aprieta y afloja el abdomen</span>
+          <span class="tool-instruction-duration">20s</span>
+        </div>
+        <div id="anger-step-4" class="tool-instruction-item">
+          <span class="tool-instruction-label" data-i18n="anger_step_4">Respira lento para relajar todo</span>
+          <span class="tool-instruction-duration">20s</span>
+        </div>
+      </div>
+
+      <div id="anger-controls" style="margin-bottom: 24px;">
+        <div id="anger-timer-container"
+          style="display: none; align-items: center; justify-content: center; gap: 15px; margin-bottom: 15px;">
+          <div style="font-size: 32px; font-weight: 800; color: var(--accent-teal);" id="anger-timer">20s</div>
+          <div style="font-size: 14px; color: var(--text-muted);" id="anger-step-indicator">Paso 1 de 5</div>
+        </div>
+        <button id="btn-start-anger" class="primary" style="width: 100%" onclick="startAngerGuide()"
+          data-i18n="anger_btn_start">▶ Iniciar guía interactiva</button>
+      </div>
+
+      <button id="btn-skip-anger" class="secondary" style="width: 100%; display: none;" onclick="goEval()"
+        data-i18n="anger_btn_skip">Saltar guía</button>
+      <button id="btn-continue-anger" class="primary" style="width: 100%; display: none;" onclick="goEval()"
+        data-i18n="anger_btn_continue">Continuar</button>
+    </div>
+
+    <!-- TOOL TRISTE -->
+    <div id="tool-sad" class="screen">
+      <h1 data-i18n="sad_title">Autoacompañamiento</h1>
+
+      <div class="tool-instruction-list"
+        style="text-align: center; display: flex; align-items: center; justify-content: center; min-height: 180px; padding: 30px;">
+        <p id="sad-text-display"
+          style="color: var(--text-main); font-size: 19px; font-weight: 500; line-height: 1.6; margin: 0;"
+          class="fade-in-text">
+          <!-- Frase cargada dinámicamente -->
+        </p>
+      </div>
+
+      <button id="btn-sad-next" class="primary" style="width: 100%" onclick="nextSadStep()">
+        <span id="btn-sad-next-text" data-i18n="btn_next">Siguiente</span>
+      </button>
+    </div>
+
+    <!-- TOOL SATURADO -->
+    <div id="tool-overload" class="screen">
+      <h1 data-i18n="overload_title">Siguiente paso mínimo</h1>
+      <p data-i18n="overload_subtitle">¿Cuál es el paso más pequeño que puedes dar en los próximos 5 minutos para
+        desbloquearte?</p>
+      <textarea data-i18n-placeholder="overload_placeholder"
+        placeholder="Ej. Tomar un vaso de agua, estirar el cuerpo, escribir un correo corto..."></textarea>
+      <button class="primary" style="width: 100%" onclick="goEval()" data-i18n="btn_continuar">Continuar</button>
+    </div>
+
+    <!-- EVALUACIÓN -->
+    <div id="eval" class="screen">
+      <h1 data-i18n="eval_title">¿Cómo te sientes ahora?</h1>
+      <p data-i18n="eval_subtitle">Compara tu estado actual con el de inicio.</p>
+
+      <div class="eval-buttons">
+        <button class="secondary" onclick="end('better')">
+          <span style="font-size: 28px;">🙂</span>
+          <span data-i18n="eval_better">Mejor</span>
+        </button>
+        <button class="secondary" onclick="end('same')">
+          <span style="font-size: 28px;">😐</span>
+          <span data-i18n="eval_same">Igual</span>
+        </button>
+        <button class="secondary" onclick="end('worse')">
+          <span style="font-size: 28px;">🙁</span>
+          <span data-i18n="eval_worse">Peor</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FINAL -->
+    <div id="end" class="screen">
+      <h1 data-i18n="end_title">¡Bien hecho!</h1>
+      <p class="big" data-i18n="end_subtitle">Agradécete estos minutos que te has dedicado.</p>
+      <p data-i18n="end_text">El autocuidado es una práctica de cada día.</p>
+
+      <div class="btn-group" style="margin-top: 30px;">
+        <button class="primary" style="margin: 0 auto; min-width: 150px;" onclick="home()" data-i18n="end_btn_home">🏠
+          Inicio</button>
+      </div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div id="history-screen" class="screen">
+      <h1 data-i18n="history_title">Tu Historial de Calma</h1>
+      <p data-i18n="history_subtitle">Registro de tus momentos de estabilidad</p>
+
+      <div id="history-list"
+        style="max-height: 280px; overflow-y: auto; margin: 24px 0; text-align: left; display: flex; flex-direction: column; gap: 12px; padding-right: 6px;">
+        <!-- Sesiones cargadas dinámicamente -->
+      </div>
+
+      <div class="btn-group">
+        <button class="secondary" onclick="clearHistory()" data-i18n="history_clear">🗑 Borrar Historial</button>
+        <button class="primary" onclick="home()" data-i18n="history_back">🏠 Volver</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let state = "";
+    let phase = 0;
+    let interval;
+
+    // Variables para el control de la guía interactiva de enfado
+    let angerInterval;
+    let angerStep = 0;
+    let angerTimerValue = 20;
+    let isAngerGuideRunning = false;
+
+    // Configuración de idiomas (i18n)
+    let currentLang = "es";
+
+    const i18n = {
+      es: {
+        lang_title: "Regresa a tu serenidad",
+        lang_subtitle: "Selecciona tu idioma / Select your language",
+        home_title: "¿Qué está pasando ahora en ti?",
+        emo_anxiety: "😟 Estoy preocupado / ansioso",
+        emo_anger: "😠 Estoy enfadado / irritado",
+        emo_sad: "😔 Estoy triste / desanimado",
+        emo_overload: "🤯 Estoy saturado / bloqueado",
+        home_stabilize: "TÓMATE 3 MINUTOS PARA ESTABILIZARTE",
+        home_history: "📜 Ver Historial",
+        intro_title: "🛑 STOP",
+        intro_subtitle: "DEDÍCATE UNOS MINUTOS PARA HACER UNA PAUSA",
+        intro_btn_start: "▶ Empezar",
+        btn_prev: "⬅ Anterior",
+        btn_next: "▶ Siguiente",
+        proceed_title: "🚶 P - PROSIGUE",
+        proceed_subtitle: "Elige tu siguiente paso:",
+        proceed_option1: "1. VUELVE A TU DÍA",
+        proceed_option2: "2. PRACTICA LA SIGUIENTE HERRAMIENTA",
+        btn_finish: "⏹ Finalizar",
+        btn_continue: "▶ Continuar",
+        anxiety_title: "Descarga mental",
+        anxiety_subtitle: "¿Qué te preocupa exactamente?",
+        anxiety_placeholder: "Escribe aquí tus pensamientos y preocupaciones...",
+        btn_continuar: "Continuar",
+        anxiety_control_title: "Locus de control",
+        anxiety_control_subtitle: "¿Depende de ti o no depende de ti?",
+        anxiety_btn_yes: "👉 Depende de mí",
+        anxiety_btn_no: "👉 No depende de mí",
+        anxiety_depends_title: "Acción mínima",
+        anxiety_depends_subtitle: "Anota la acción más pequeña que podrías dar hoy:",
+        anxiety_depends_placeholder: "Anota aquí la acción más pequeña que podrías dar hoy...",
+        anxiety_depends_cta: "¡Pasa a la acción. Hazlo!",
+        anxiety_independent_title: "Reflexiona:",
+        anxiety_independent_subtitle: "\"Quizá por ahora solo puedas aceptar la situación y dejarla ir.\"",
+        anxiety_independent_label1: "Repite para ti:",
+        anxiety_independent_mantra: "\"Suelto lo que no puedo controlar y elijo proteger mi paz.\"",
+        anxiety_independent_label2: "Actúa:",
+        anxiety_independent_cta: "¡Céntrate en lo que depende de ti!",
+        anger_title: "Pausa corporal",
+        anger_subtitle: "Realiza estas pausas corporales para soltar la tensión acumulada:",
+        anger_step_0: "Mueve y suelta la mandíbula",
+        anger_step_1: "Mueve y relaja los hombros",
+        anger_step_2: "Aprieta las manos fuerte y suelta",
+        anger_step_3: "Aprieta y afloja el abdomen",
+        anger_step_4: "Respira lento para relajar todo",
+        anger_btn_start: "▶ Iniciar guía interactiva",
+        anger_btn_skip: "Saltar guía",
+        anger_btn_continue: "Continuar",
+        anger_indicator: "Paso {step} de 5",
+        sad_title: "Autoacompañamiento",
+        sad_text1: "Estás atravesando un momento difícil.",
+        sad_text2: "No necesitas resolverlo ahora.",
+        sad_text3: "Puedes darte permiso para sentir lo que está presente, sin dejarte arrastrar por ello.",
+        sad_text4: "Mereces tratarte con la misma amabilidad que ofrecerías a otra persona.",
+        overload_title: "Siguiente paso mínimo",
+        overload_subtitle: "¿Cuál es el paso más pequeño que puedes dar en los próximos 5 minutos para desbloquearte?",
+        overload_placeholder: "Ej. Tomar un vaso de agua, estirar el cuerpo, escribir un correo corto...",
+        eval_title: "¿Cómo te sientes ahora?",
+        eval_subtitle: "Compara tu estado actual con el de inicio.",
+        eval_better: "Mejor",
+        eval_same: "Igual",
+        eval_worse: "Peor",
+        end_title: "¡Bien hecho!",
+        end_subtitle: "Agradécete estos minutos que te has dedicado.",
+        end_text: "El autocuidado es una práctica de cada día.",
+        end_btn_home: "🏠 Inicio",
+        history_title: "Tu Historial de Calma",
+        history_subtitle: "Registro de tus momentos de estabilidad",
+        history_clear: "🗑 Borrar Historial",
+        history_back: "🏠 Volver",
+        history_empty: "No hay registros de sesiones aún. ¡Comienza una para ver tu progreso!",
+        history_cleared: "Historial borrado correctamente.",
+        phase_s_title: "🛑 S — Detente",
+        phase_s_text: "Pausa por un momento",
+        phase_t_title: "🌬 T — Toma respiraciones conscientes",
+        phase_o_body: "👤 O — Observa tu cuerpo",
+        phase_o_thoughts: "💭 O — Observa tus pensamientos",
+        phase_o_emotions: "❤️ O — Observa tus emociones",
+        phase_o_tensions: "🧘 O — Observa tus tensiones corporales y respira en ellas",
+        phase_o_tensions_text: "Respira en ellas",
+        inhale: "Inhala",
+        exhale: "Exhala",
+        emotion_anxiety_label: "Preocupación / Ansiedad",
+        emotion_anger_label: "Enfado / Irritación",
+        emotion_sad_label: "Tristeza / Desánimo",
+        emotion_overload_label: "Saturación / Bloqueo",
+        record_notes_label: "Nota:"
+      },
+      en: {
+        lang_title: "Return to your serenity",
+        lang_subtitle: "Select your language / Selecciona tu idioma",
+        home_title: "What is happening in you right now?",
+        emo_anxiety: "😟 I am worried / anxious",
+        emo_anger: "😠 I am angry / irritated",
+        emo_sad: "😔 I am sad / discouraged",
+        emo_overload: "🤯 I am overloaded / stuck",
+        home_stabilize: "TAKE 3 MINUTES TO STABILIZE YOURSELF",
+        home_history: "📜 View History",
+        intro_title: "🛑 STOP",
+        intro_subtitle: "DEDICATE A FEW MINUTES TO PAUSE",
+        intro_btn_start: "▶ Start",
+        btn_prev: "⬅ Back",
+        btn_next: "▶ Next",
+        proceed_title: "🚶 P - PROCEED",
+        proceed_subtitle: "Choose your next step:",
+        proceed_option1: "1. RETURN TO YOUR DAY",
+        proceed_option2: "2. PRACTICE THE NEXT TOOL",
+        btn_finish: "⏹ Finish",
+        btn_continue: "▶ Continue",
+        anxiety_title: "Mental dump",
+        anxiety_subtitle: "What exactly is worrying you?",
+        anxiety_placeholder: "Write down your thoughts and worries here...",
+        btn_continuar: "Continue",
+        anxiety_control_title: "Locus of control",
+        anxiety_control_subtitle: "Is it up to you or not?",
+        anxiety_btn_yes: "👉 It's up to me",
+        anxiety_btn_no: "👉 It's not up to me",
+        anxiety_depends_title: "Minimum step",
+        anxiety_depends_subtitle: "Write down the smallest action you could take today:",
+        anxiety_depends_placeholder: "Write down here the smallest action you could take today...",
+        anxiety_depends_cta: "Take action. Do it!",
+        anxiety_independent_title: "Reflect:",
+        anxiety_independent_subtitle: "\"Perhaps for now you can only accept the situation and let it go.\"",
+        anxiety_independent_label1: "Repeat to yourself:",
+        anxiety_independent_mantra: "\"I let go of what I cannot control and choose to protect my peace.\"",
+        anxiety_independent_label2: "Act:",
+        anxiety_independent_cta: "Focus on what depends on you!",
+        anger_title: "Body pause",
+        anger_subtitle: "Perform these body pauses to release accumulated tension:",
+        anger_step_0: "Move and release your jaw",
+        anger_step_1: "Roll and relax your shoulders",
+        anger_step_2: "Squeeze your hands tight and release",
+        anger_step_3: "Tighten and release your abdomen",
+        anger_step_4: "Breathe slowly to relax everything",
+        anger_btn_start: "▶ Start interactive guide",
+        anger_btn_skip: "Skip guide",
+        anger_btn_continue: "Continue",
+        anger_indicator: "Step {step} of 5",
+        sad_title: "Self-compassion",
+        sad_text1: "You are going through a difficult moment.",
+        sad_text2: "You don't need to solve it right now.",
+        sad_text3: "You can give yourself permission to feel what is present, without letting yourself get carried away by it.",
+        sad_text4: "You deserve to treat yourself with the same kindness you would offer to someone else.",
+        overload_title: "Next minimum step",
+        overload_subtitle: "What is the smallest step you can take in the next 5 minutes to unblock yourself?",
+        overload_placeholder: "e.g., Drink a glass of water, stretch your body, write a short email...",
+        eval_title: "How do you feel now?",
+        eval_subtitle: "Compare your current state with the start.",
+        eval_better: "Better",
+        eval_same: "Same",
+        eval_worse: "Worse",
+        end_title: "Well done!",
+        end_subtitle: "Thank yourself for these minutes you've dedicated to yourself.",
+        end_text: "Self-care is a daily practice.",
+        end_btn_home: "🏠 Home",
+        history_title: "Your Calming Log",
+        history_subtitle: "Record of your moments of stability",
+        history_clear: "🗑 Clear History",
+        history_back: "🏠 Back",
+        history_empty: "No session records yet. Start one to see your progress!",
+        history_cleared: "History cleared successfully.",
+        phase_s_title: "🛑 S — Stop",
+        phase_s_text: "Pause for a moment",
+        phase_t_title: "🌬 T — Take conscious breaths",
+        phase_o_body: "👤 O — Observe your body",
+        phase_o_thoughts: "💭 O — Observe your thoughts",
+        phase_o_emotions: "❤️ O — Observe your emotions",
+        phase_o_tensions: "🧘 O — Observe your body tensions and breathe into them",
+        phase_o_tensions_text: "Breathe into them",
+        inhale: "Inhale",
+        exhale: "Exhale",
+        emotion_anxiety_label: "Worry / Anxiety",
+        emotion_anger_label: "Anger / Irritation",
+        emotion_sad_label: "Sadness / Discouragement",
+        emotion_overload_label: "Overload / Blockage",
+        record_notes_label: "Note:"
+      }
+    };
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+
+      // Traducir elementos estáticos
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        let key = el.getAttribute("data-i18n");
+        let translation = i18n[currentLang][key];
+        if (translation) {
+          // Si tiene hijos que son emojis, preservarlos
+          el.innerText = translation;
+        }
+      });
+
+      // Traducir placeholders
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        let key = el.getAttribute("data-i18n-placeholder");
+        let translation = i18n[currentLang][key];
+        if (translation) {
+          el.placeholder = translation;
+        }
+      });
+    }
+
+    function setLang(lang) {
+      changeLanguage(lang);
+      clearInputs();
+      show("home");
+    }
+
+    // Retorna las fases del flujo en el idioma actual
+    function getPhases() {
+      return [
+        { title: i18n[currentLang].phase_s_title, text: i18n[currentLang].phase_s_text, time: 10 },
+        { title: i18n[currentLang].phase_t_title, text: "", time: 60 },
+        { title: i18n[currentLang].phase_o_body, text: "", time: 20 },
+        { title: i18n[currentLang].phase_o_thoughts, text: "", time: 20 },
+        { title: i18n[currentLang].phase_o_emotions, text: "", time: 20 },
+        { title: i18n[currentLang].phase_o_tensions, text: i18n[currentLang].phase_o_tensions_text, time: 60 }
+      ];
+    }
+
+    function goIntro(s) {
+      state = s;
+      clearInputs();
+      show("intro");
+    }
+
+    function startSTOP() {
+      phase = 0;
+      show("stop");
+      render();
+    }
+
+    function render() {
+      let activePhases = getPhases();
+      let p = activePhases[phase];
+
+      document.getElementById("phaseTitle").innerText = p.title;
+      document.getElementById("phaseText").innerText = p.text || "";
+
+      // Mostrar/Ocultar y controlar la guía de respiración animada
+      let breathingGuide = document.getElementById("breathingGuide");
+      let breathingCircle = document.getElementById("breathingCircle");
+      if (phase === 1) { // T — Toma respiraciones conscientes
+        breathingGuide.style.display = "flex";
+        breathingCircle.innerText = i18n[currentLang].inhale;
+        breathingCircle.className = "breathing-circle inhale";
+      } else {
+        breathingGuide.style.display = "none";
+      }
+
+      let t = p.time;
+      update(t);
+
+      clearInterval(interval);
+
+      interval = setInterval(() => {
+        t--;
+        update(t);
+
+        // Actualizar el estado de la guía de respiración en base a los segundos transcurridos
+        if (phase === 1) {
+          let elapsed = p.time - t;
+          let isExhale = (elapsed % 8 >= 4);
+          if (isExhale) {
+            breathingCircle.innerText = i18n[currentLang].exhale;
+            breathingCircle.className = "breathing-circle exhale";
+          } else {
+            breathingCircle.innerText = i18n[currentLang].inhale;
+            breathingCircle.className = "breathing-circle inhale";
+          }
+        }
+
+        if (t <= 0) {
+          clearInterval(interval);
+          next();
+        }
+      }, 1000);
+    }
+
+    function update(s) {
+      let m = String(Math.floor(s / 60)).padStart(2, '0');
+      let ss = String(s % 60).padStart(2, '0');
+      document.getElementById("timer").innerText = m + ":" + ss;
+    }
+
+    function next() {
+      clearInterval(interval);
+      phase++;
+      let activePhases = getPhases();
+      if (phase >= activePhases.length) {
+        show("proceed");
+      } else {
+        render();
+      }
+    }
+
+    function prev() {
+      clearInterval(interval);
+      if (phase > 0) {
+        phase--;
+        render();
+      }
+    }
+
+    function continueFlow() {
+      if (state === "sad") {
+        sadStep = 0;
+        showSadStep();
+      }
+      show("tool-" + state);
+    }
+
+    function finish() {
+      show("eval");
+    }
+
+    // Lógica secuencial para Tristeza
+    let sadStep = 0;
+
+    function showSadStep() {
+      let textKey = "sad_text" + (sadStep + 1);
+      let textDisplay = document.getElementById("sad-text-display");
+
+      textDisplay.classList.remove("fade-in-text");
+      void textDisplay.offsetWidth; // Forzar reflujo para reiniciar la animación CSS
+
+      textDisplay.innerText = i18n[currentLang][textKey] || "";
+
+      if (sadStep === 3) {
+        textDisplay.style.color = "var(--accent-teal)";
+        textDisplay.style.fontWeight = "600";
+      } else {
+        textDisplay.style.color = "var(--text-main)";
+        textDisplay.style.fontWeight = "500";
+      }
+
+      textDisplay.classList.add("fade-in-text");
+
+      let btnLabel = document.getElementById("btn-sad-next-text");
+      if (sadStep < 3) {
+        btnLabel.setAttribute("data-i18n", "btn_next");
+        btnLabel.innerText = i18n[currentLang].btn_next;
+      } else {
+        btnLabel.setAttribute("data-i18n", "btn_continue");
+        btnLabel.innerText = i18n[currentLang].btn_continue;
+      }
+    }
+
+    function nextSadStep() {
+      if (sadStep < 3) {
+        sadStep++;
+        showSadStep();
+      } else {
+        goEval();
+      }
+    }
+
+    function goEval() {
+      show("eval");
+    }
+
+    // Flujo específico de Ansiedad
+    function goAnxietyControl() {
+      show("tool-anxiety-control");
+    }
+
+    function goAnxietyDecision(depends) {
+      if (depends) {
+        show("tool-anxiety-depends");
+      } else {
+        show("tool-anxiety-independent");
+      }
+    }
+
+    // Funciones para la guía interactiva del enfado
+    function startAngerGuide() {
+      isAngerGuideRunning = true;
+      angerStep = 0;
+      angerTimerValue = 20;
+
+      document.getElementById("btn-start-anger").style.display = "none";
+      document.getElementById("btn-skip-anger").style.display = "block";
+      document.getElementById("anger-timer-container").style.display = "flex";
+
+      runAngerStep();
+    }
+
+    function runAngerStep() {
+      document.querySelectorAll(".tool-instruction-item").forEach((el, index) => {
+        if (index === angerStep) {
+          el.classList.add("active-step");
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          el.classList.remove("active-step");
+        }
+      });
+
+      let indTemplate = i18n[currentLang].anger_indicator;
+      document.getElementById("anger-step-indicator").innerText = indTemplate.replace("{step}", angerStep + 1);
+      document.getElementById("anger-timer").innerText = angerTimerValue + "s";
+
+      clearInterval(angerInterval);
+      angerInterval = setInterval(() => {
+        angerTimerValue--;
+        document.getElementById("anger-timer").innerText = angerTimerValue + "s";
+
+        if (angerTimerValue <= 0) {
+          clearInterval(angerInterval);
+          angerStep++;
+          if (angerStep >= 5) {
+            finishAngerGuide();
+          } else {
+            angerTimerValue = 20;
+            runAngerStep();
+          }
+        }
+      }, 1000);
+    }
+
+    function finishAngerGuide() {
+      clearInterval(angerInterval);
+      isAngerGuideRunning = false;
+      document.querySelectorAll(".tool-instruction-item").forEach(el => el.classList.remove("active-step"));
+
+      document.getElementById("anger-timer-container").style.display = "none";
+      document.getElementById("btn-skip-anger").style.display = "none";
+      document.getElementById("btn-continue-anger").style.display = "block";
+
+      goEval();
+    }
+
+    function stopAngerGuide() {
+      clearInterval(angerInterval);
+      isAngerGuideRunning = false;
+      document.querySelectorAll(".tool-instruction-item").forEach(el => el.classList.remove("active-step"));
+    }
+
+    // Funciones del Historial (localStorage)
+    function saveSessionRecord(finalMood) {
+      let notes = "";
+      if (state === "anxiety") {
+        let dumpText = document.querySelector("#tool-anxiety textarea").value;
+        let actionText = document.querySelector("#tool-anxiety-depends textarea").value;
+        if (dumpText && dumpText.trim() !== "") {
+          notes += dumpText.trim();
+        }
+        if (actionText && actionText.trim() !== "") {
+          notes += (notes !== "" ? " | " : "") + actionText.trim();
+        }
+      } else if (state === "overload") {
+        let overloadText = document.querySelector("#tool-overload textarea").value;
+        if (overloadText && overloadText.trim() !== "") {
+          notes = overloadText.trim();
+        }
+      }
+
+      let dateStr = new Date().toLocaleString(currentLang === "es" ? "es-ES" : "en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      let record = {
+        date: dateStr,
+        emotion: state,
+        notes: notes,
+        mood: finalMood
+      };
+
+      let history = JSON.parse(localStorage.getItem("serenity_history") || "[]");
+      history.unshift(record);
+      localStorage.setItem("serenity_history", JSON.stringify(history));
+    }
+
+    function renderHistory() {
+      let historyList = document.getElementById("history-list");
+      historyList.innerHTML = "";
+
+      let history = JSON.parse(localStorage.getItem("serenity_history") || "[]");
+
+      if (history.length === 0) {
+        let emptyMsg = i18n[currentLang].history_empty;
+        historyList.innerHTML = `<div class="no-history">${emptyMsg}</div>`;
+        return;
+      }
+
+      history.forEach(item => {
+        let emoLabel = i18n[currentLang]["emotion_" + item.emotion + "_label"] || item.emotion;
+
+        let moodClass = "mood-" + item.mood;
+        let moodLabel = i18n[currentLang]["eval_" + item.mood] || item.mood;
+        let moodEmoji = item.mood === "better" ? "🙂" : (item.mood === "same" ? "😐" : "🙁");
+
+        let notesHtml = "";
+        if (item.notes && item.notes !== "") {
+          let labelText = i18n[currentLang].record_notes_label;
+          notesHtml = `<div class="history-card-notes"><strong>${labelText}</strong> ${item.notes}</div>`;
+        }
+
+        let card = document.createElement("div");
+        card.className = "history-card";
+        card.innerHTML = `
+          <div class="history-card-header">
+            <span class="history-card-emotion">${emoLabel}</span>
+            <span class="history-card-date">${item.date}</span>
+          </div>
+          <div style="display: flex; justify-content: flex-start;">
+            <span class="history-card-mood ${moodClass}">${moodEmoji} ${moodLabel}</span>
+          </div>
+          ${notesHtml}
+        `;
+
+        historyList.appendChild(card);
+      });
+    }
+
+    function viewHistory() {
+      renderHistory();
+      show("history-screen");
+    }
+
+    function clearHistory() {
+      let confirmMsg = currentLang === "es"
+        ? "¿Estás seguro de que deseas borrar todo el historial?"
+        : "Are you sure you want to clear your entire history?";
+      if (confirm(confirmMsg)) {
+        localStorage.removeItem("serenity_history");
+        renderHistory();
+        alert(i18n[currentLang].history_cleared);
+      }
+    }
+
+    // Limpia y resetea textareas e inputs
+    function clearInputs() {
+      document.querySelectorAll("textarea").forEach(tx => tx.value = "");
+
+      // Resetear controles del enfado
+      document.getElementById("btn-start-anger").style.display = "block";
+      document.getElementById("btn-skip-anger").style.display = "none";
+      document.getElementById("btn-continue-anger").style.display = "none";
+      document.getElementById("anger-timer-container").style.display = "none";
+      document.querySelectorAll(".tool-instruction-item").forEach(el => el.classList.remove("active-step"));
+
+      // Resetear pasos de tristeza
+      sadStep = 0;
+    }
+
+    function end(type) {
+      saveSessionRecord(type);
+      if (type === 'better') {
+        show("end");
+      } else {
+        home();
+      }
+    }
+
+    function restart() {
+      startSTOP();
+    }
+
+    function home() {
+      clearInputs();
+      show("home");
+    }
+
+    function show(id) {
+      if (id !== "stop") {
+        clearInterval(interval);
+      }
+      if (id !== "tool-anger") {
+        stopAngerGuide();
+      }
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+  </script>
+
+</body>
+
+</html>
