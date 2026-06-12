@@ -2,6 +2,11 @@
 <html lang="es">
 
 <head>
+  <script>
+    if (window.location.search.includes("registered=1")) {
+      localStorage.setItem("rsc_access", "true");
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Regresa a tu serenidad</title>
@@ -473,6 +478,33 @@
         transform: translateY(0);
       }
     }
+
+    .sound-selector-container {
+      margin: 28px 0 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .sound-btn-group {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .sound-btn {
+      padding: 10px 16px !important;
+      font-size: 14px !important;
+      border-radius: 12px !important;
+      flex: 1;
+    }
   </style>
 </head>
 
@@ -502,9 +534,20 @@
         <button class="emotion-btn" onclick="goIntro('sad')" data-i18n="emo_sad">😔 Estoy triste / desanimado</button>
         <button class="emotion-btn" onclick="goIntro('overload')" data-i18n="emo_overload">🤯 Estoy saturado /
           bloqueado</button>
+        <button class="emotion-btn" onclick="goIntro('practice')" data-i18n="emo_practice">🧘 Solo quiero practicar</button>
       </div>
 
       <p class="big" data-i18n="home_stabilize">TÓMATE 3 MINUTOS PARA ESTABILIZARTE</p>
+
+      <!-- Selector de Sonido -->
+      <div class="sound-selector-container">
+        <span style="font-size: 14px; color: var(--text-muted);" data-i18n="sound_label">🔊 Sonido al finalizar:</span>
+        <div class="sound-btn-group">
+          <button id="btn-sound-none" class="secondary sound-btn" onclick="setSoundSetting('none')" data-i18n="sound_none">Ninguno</button>
+          <button id="btn-sound-bell" class="secondary sound-btn" onclick="setSoundSetting('bell')" data-i18n="sound_bell">Campanita</button>
+          <button id="btn-sound-bowl" class="secondary sound-btn" onclick="setSoundSetting('bowl')" data-i18n="sound_bowl">Cuenco tibetano</button>
+        </div>
+      </div>
 
       <button class="secondary"
         style="margin: 20px auto 0 auto; padding: 10px 16px; font-size: 14px; border-radius: 12px;"
@@ -547,7 +590,7 @@
           <span class="proceed-card-text" data-i18n="proceed_option1">1. VUELVE A TU DÍA</span>
           <button class="secondary" onclick="finish()" data-i18n="btn_finish">⏹ Finalizar</button>
         </div>
-        <div class="proceed-card">
+        <div class="proceed-card" id="proceed-tool-card">
           <span class="proceed-card-text" data-i18n="proceed_option2">2. PRACTICA LA SIGUIENTE HERRAMIENTA</span>
           <button class="primary" onclick="continueFlow()" data-i18n="btn_continue">▶ Continuar</button>
         </div>
@@ -760,6 +803,148 @@
     let angerTimerValue = 20;
     let isAngerGuideRunning = false;
 
+    // Variables de audio
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playBowlSound(ctx, now) {
+      const fundamental = 180;
+      const overtones = [
+        { freq: fundamental, gain: 0.6, decay: 4.5 },
+        { freq: fundamental * 1.01, gain: 0.4, decay: 4.5 },
+        { freq: fundamental * 2.76, gain: 0.35, decay: 3.5 },
+        { freq: fundamental * 2.78, gain: 0.25, decay: 3.5 },
+        { freq: fundamental * 5.4, gain: 0.15, decay: 2.5 },
+        { freq: fundamental * 8.1, gain: 0.08, decay: 1.8 }
+      ];
+      
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0, now);
+      masterGain.gain.linearRampToValueAtTime(0.8, now + 0.15); // Suave ataque
+      masterGain.gain.exponentialRampToValueAtTime(0.001, now + 5.0);
+      masterGain.connect(ctx.destination);
+      
+      overtones.forEach(ot => {
+        const osc = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(ot.freq, now);
+        
+        gainNode.gain.setValueAtTime(ot.gain, now);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, now + ot.decay);
+        
+        osc.connect(gainNode);
+        gainNode.connect(masterGain);
+        
+        osc.start(now);
+        osc.stop(now + 5.2);
+      });
+    }
+
+    function playBellSound(ctx, now) {
+      const fundamental = 650;
+      const overtones = [
+        { freq: fundamental, gain: 0.6, decay: 2.5 },
+        { freq: fundamental * 1.5, gain: 0.35, decay: 1.8 },
+        { freq: fundamental * 2.0, gain: 0.25, decay: 1.2 },
+        { freq: fundamental * 2.51, gain: 0.15, decay: 0.8 },
+        { freq: fundamental * 3.0, gain: 0.1, decay: 0.6 },
+        { freq: fundamental * 4.2, gain: 0.05, decay: 0.4 }
+      ];
+      
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0, now);
+      masterGain.gain.linearRampToValueAtTime(0.9, now + 0.01); // Ataque rápido
+      masterGain.gain.exponentialRampToValueAtTime(0.001, now + 3.0);
+      masterGain.connect(ctx.destination);
+      
+      overtones.forEach(ot => {
+        const osc = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(ot.freq, now);
+        
+        gainNode.gain.setValueAtTime(ot.gain, now);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, now + ot.decay);
+        
+        osc.connect(gainNode);
+        gainNode.connect(masterGain);
+        
+        osc.start(now);
+        osc.stop(now + 3.2);
+      });
+    }
+
+    function playAlertSound() {
+      initAudio();
+      if (!audioCtx) return;
+      
+      const selectedSound = localStorage.getItem("serenity_sound") || "bowl";
+      if (selectedSound === "none") return;
+      
+      const now = audioCtx.currentTime;
+      if (selectedSound === "bell") {
+        playBellSound(audioCtx, now);
+      } else if (selectedSound === "bowl") {
+        playBowlSound(audioCtx, now);
+      }
+    }
+
+    function setSoundSetting(soundType, playPreview = true) {
+      localStorage.setItem("serenity_sound", soundType);
+      updateSoundUI();
+      if (playPreview && soundType !== "none") {
+        initAudio();
+        if (audioCtx) {
+          const now = audioCtx.currentTime;
+          if (soundType === "bell") {
+            playBellSound(audioCtx, now);
+          } else if (soundType === "bowl") {
+            playBowlSound(audioCtx, now);
+          }
+        }
+      }
+    }
+
+    function updateSoundUI() {
+      const selectedSound = localStorage.getItem("serenity_sound") || "bowl";
+      
+      const btnNone = document.getElementById("btn-sound-none");
+      const btnBell = document.getElementById("btn-sound-bell");
+      const btnBowl = document.getElementById("btn-sound-bowl");
+      
+      if (btnNone && btnBell && btnBowl) {
+        btnNone.className = "secondary sound-btn";
+        btnBell.className = "secondary sound-btn";
+        btnBowl.className = "secondary sound-btn";
+        
+        const activeBtn = document.getElementById("btn-sound-" + selectedSound);
+        if (activeBtn) {
+          activeBtn.className = "primary sound-btn";
+        }
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!localStorage.getItem("serenity_sound")) {
+        localStorage.setItem("serenity_sound", "bowl");
+      }
+      updateSoundUI();
+    });
+
     // Configuración de idiomas (i18n)
     let currentLang = "es";
 
@@ -772,8 +957,13 @@
         emo_anger: "😠 Estoy enfadado / irritado",
         emo_sad: "😔 Estoy triste / desanimado",
         emo_overload: "🤯 Estoy saturado / bloqueado",
+        emo_practice: "🧘 Solo quiero practicar",
         home_stabilize: "TÓMATE 3 MINUTOS PARA ESTABILIZARTE",
         home_history: "📜 Ver Historial",
+        sound_label: "🔊 Sonido al finalizar:",
+        sound_none: "Ninguno",
+        sound_bell: "Campanita",
+        sound_bowl: "Cuenco tibetano",
         intro_title: "🛑 STOP",
         intro_subtitle: "DEDÍCATE UNOS MINUTOS PARA HACER UNA PAUSA",
         intro_btn_start: "▶ Empezar",
@@ -851,6 +1041,7 @@
         emotion_anger_label: "Enfado / Irritación",
         emotion_sad_label: "Tristeza / Desánimo",
         emotion_overload_label: "Saturación / Bloqueo",
+        emotion_practice_label: "Solo practicar",
         record_notes_label: "Nota:"
       },
       en: {
@@ -861,8 +1052,13 @@
         emo_anger: "😠 I am angry / irritated",
         emo_sad: "😔 I am sad / discouraged",
         emo_overload: "🤯 I am overloaded / stuck",
+        emo_practice: "🧘 I just want to practice",
         home_stabilize: "TAKE 3 MINUTES TO STABILIZE YOURSELF",
         home_history: "📜 View History",
+        sound_label: "🔊 Sound on completion:",
+        sound_none: "None",
+        sound_bell: "Bell",
+        sound_bowl: "Tibetan bowl",
         intro_title: "🛑 STOP",
         intro_subtitle: "DEDICATE A FEW MINUTES TO PAUSE",
         intro_btn_start: "▶ Start",
@@ -940,6 +1136,7 @@
         emotion_anger_label: "Anger / Irritation",
         emotion_sad_label: "Sadness / Discouragement",
         emotion_overload_label: "Overload / Blockage",
+        emotion_practice_label: "Just practice",
         record_notes_label: "Note:"
       }
     };
@@ -968,9 +1165,11 @@
     }
 
     function setLang(lang) {
+      initAudio();
       changeLanguage(lang);
       clearInputs();
       show("home");
+      updateSoundUI();
     }
 
     // Retorna las fases del flujo en el idioma actual
@@ -992,6 +1191,7 @@
     }
 
     function startSTOP() {
+      initAudio();
       phase = 0;
       show("stop");
       render();
@@ -1039,6 +1239,7 @@
 
         if (t <= 0) {
           clearInterval(interval);
+          playAlertSound();
           next();
         }
       }, 1000);
@@ -1141,6 +1342,7 @@
 
     // Funciones para la guía interactiva del enfado
     function startAngerGuide() {
+      initAudio();
       isAngerGuideRunning = true;
       angerStep = 0;
       angerTimerValue = 20;
@@ -1173,6 +1375,7 @@
 
         if (angerTimerValue <= 0) {
           clearInterval(angerInterval);
+          playAlertSound();
           angerStep++;
           if (angerStep >= 5) {
             finishAngerGuide();
@@ -1338,11 +1541,20 @@
       if (id !== "tool-anger") {
         stopAngerGuide();
       }
+      if (id === "proceed") {
+        const toolCard = document.getElementById("proceed-tool-card");
+        if (toolCard) {
+          toolCard.style.display = (state === "practice") ? "none" : "flex";
+        }
+      }
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
     }
   </script>
-
+  <script>
+    document.cookie = "serenidad_access=1; path=/; max-age=31536000";
+    localStorage.setItem("serenidad_acceso", "ok");
+  </script>
 </body>
 
 </html>
