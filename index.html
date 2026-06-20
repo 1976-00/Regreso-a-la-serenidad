@@ -775,7 +775,7 @@
       <p data-i18n="help_text">Puedes reservar una sesión individual de Mindfulness y regulación emocional. Haz clic abajo para contactar directamente conmigo.</p>
 
       <div class="btn-group" style="margin-top: 30px;">
-        <a href="https://wa.me/34651173246" target="_blank" style="text-decoration: none; width: 100%;">
+        <a href="https://wa.me/34651173246" target="_blank" style="text-decoration: none; width: 100%;" onclick="trackWhatsappClick('help_screen')">
           <button class="primary" style="width: 100%; font-size: 17px; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; border: none; box-shadow: 0 10px 20px -5px rgba(37, 211, 102, 0.4);">
             <svg style="width: 24px; height: 24px; fill: white;" viewBox="0 0 24 24">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.588 1.977 14.13 1.952 12.01 1.952c-5.438 0-9.862 4.371-9.866 9.8.004 2.016.527 3.98 1.517 5.722l-.992 3.623 3.738-.979zm12.355-6.848c-.27-.135-1.597-.788-1.845-.878-.248-.09-.43-.135-.61.135-.18.27-.697.878-.855 1.058-.158.18-.315.202-.585.067-.27-.135-1.14-.42-2.172-1.341-.803-.715-1.345-1.6-1.503-1.87-.158-.27-.017-.417.118-.552.122-.121.27-.315.405-.472.135-.158.18-.27.27-.45.09-.18.045-.337-.023-.472-.068-.135-.61-1.472-.835-2.013-.22-.53-.44-.458-.61-.466-.157-.008-.337-.01-.518-.01-.18 0-.472.067-.72.337-.248.27-.945.923-.945 2.25s.968 2.61 1.103 2.79c.135.18 1.902 2.904 4.61 4.07.644.277 1.148.443 1.54.568.647.206 1.236.177 1.7.108.519-.077 1.597-.652 1.822-1.282.225-.63.225-1.17.157-1.282-.067-.113-.248-.18-.518-.315z"/>
@@ -799,6 +799,43 @@
       </div>
     </div>
 
+    <!-- FINAL SOLO PRACTICAR -->
+    <div id="practice-end" class="screen">
+      <h1 data-i18n="practice_end_title">¡Bien hecho!</h1>
+      <p class="big" data-i18n="practice_end_subtitle">Agradécete estos minutos que te has dedicado.</p>
+      
+      <div class="btn-group" style="margin-top: 30px;">
+        <button class="primary" style="width: 100%;" onclick="goDeepen()" data-i18n="btn_deepen">Quiero seguir profundizando</button>
+        <button class="secondary" style="width: 100%;" onclick="home()" data-i18n="btn_back_home">Volver al inicio</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA PROFUNDIZAR -->
+    <div id="deepen-screen" class="screen">
+      <h1 data-i18n="deepen_title">💬 SIGUIENTE PASO</h1>
+      <p class="big" style="color: var(--accent-indigo);" data-i18n="deepen_subtitle">Si necesitas profundizar o avanzar en tu proceso, estoy aquí para acompañarte.</p>
+      
+      <div class="tool-instruction-list" style="text-align: left; background: rgba(255, 255, 255, 0.02); padding: 20px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 24px;">
+        <p style="color: var(--text-main); font-size: 16px; margin-bottom: 12px;" data-i18n="deepen_text">Puedes hacerlo mediante:</p>
+        <ul style="color: var(--text-muted); font-size: 15px; margin-left: 20px; list-style-type: disc; display: flex; flex-direction: column; gap: 8px;">
+          <li data-i18n="deepen_bullet_1">sesiones individuales de Mindfulness</li>
+          <li data-i18n="deepen_bullet_2">programa de Mindfulness</li>
+        </ul>
+      </div>
+
+      <div class="btn-group" style="margin-top: 30px;">
+        <a href="https://wa.me/34651173246" target="_blank" style="text-decoration: none; width: 100%;" onclick="trackWhatsappClick('deepen_screen')">
+          <button class="primary" style="width: 100%; font-size: 17px; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; border: none; box-shadow: 0 10px 20px -5px rgba(37, 211, 102, 0.4);">
+            <svg style="width: 24px; height: 24px; fill: white;" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.588 1.977 14.13 1.952 12.01 1.952c-5.438 0-9.862 4.371-9.866 9.8.004 2.016.527 3.98 1.517 5.722l-.992 3.623 3.738-.979zm12.355-6.848c-.27-.135-1.597-.788-1.845-.878-.248-.09-.43-.135-.61.135-.18.27-.697.878-.855 1.058-.158.18-.315.202-.585.067-.27-.135-1.14-.42-2.172-1.341-.803-.715-1.345-1.6-1.503-1.87-.158-.27-.017-.417.118-.552.122-.121.27-.315.405-.472.135-.158.18-.27.27-.45.09-.18.045-.337-.023-.472-.068-.135-.61-1.472-.835-2.013-.22-.53-.44-.458-.61-.466-.157-.008-.337-.01-.518-.01-.18 0-.472.067-.72.337-.248.27-.945.923-.945 2.25s.968 2.61 1.103 2.79c.135.18 1.902 2.904 4.61 4.07.644.277 1.148.443 1.54.568.647.206 1.236.177 1.7.108.519-.077 1.597-.652 1.822-1.282.225-.63.225-1.17.157-1.282-.067-.113-.248-.18-.518-.315z"/>
+            </svg>
+            <span data-i18n="deepen_whatsapp_btn">Hablar por WhatsApp</span>
+          </button>
+        </a>
+        <button class="secondary" style="margin-top: 12px; width: 100%;" onclick="home()" data-i18n="btn_back_home">🏠 Volver al inicio</button>
+      </div>
+    </div>
+
     <!-- HISTORIAL -->
     <div id="history-screen" class="screen">
       <h1 data-i18n="history_title">Tu Historial de Calma</h1>
@@ -818,6 +855,51 @@
   </div>
 
   <script>
+    // Google Analytics 4 tracking functions
+    function trackAppOpen() {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'app_open', {
+          app_section: 'regreso_serenidad'
+        });
+      }
+    }
+
+    function trackScreenView(screenName) {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'screen_view', {
+          screen_name: screenName,
+          app_section: 'regreso_serenidad'
+        });
+      }
+    }
+
+    function trackExerciseComplete(exerciseId) {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'exercise_complete', {
+          exercise_id: exerciseId,
+          app_section: 'regreso_serenidad'
+        });
+      }
+    }
+
+    function trackHelpRequest(step) {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'help_request', {
+          step: step,
+          app_section: 'regreso_serenidad'
+        });
+      }
+    }
+
+    function trackWhatsappClick(location) {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'whatsapp_click', {
+          location: location,
+          app_section: 'regreso_serenidad'
+        });
+      }
+    }
+
     let state = "";
     let phase = 0;
     let interval;
@@ -968,6 +1050,7 @@
         localStorage.setItem("serenity_sound", "bowl");
       }
       updateSoundUI();
+      trackAppOpen();
     });
 
     // Configuración de idiomas (i18n)
@@ -1072,7 +1155,17 @@
         help_title: "Consulta Mindfulness – José Manuel",
         help_subtitle: "Si necesitas profundizar, resolver un bloqueo o avanzar en tu proceso, estoy aquí para acompañarte.",
         help_text: "Puedes reservar una sesión individual de Mindfulness y regulación emocional. Haz clic abajo para contactar directamente conmigo.",
-        help_whatsapp_btn: "Contactar por WhatsApp"
+        help_whatsapp_btn: "Contactar por WhatsApp",
+        practice_end_title: "¡Bien hecho!",
+        practice_end_subtitle: "Agradécete estos minutos que te has dedicado.",
+        btn_deepen: "Quiero seguir profundizando",
+        btn_back_home: "🏠 Volver al inicio",
+        deepen_title: "💬 SIGUIENTE PASO",
+        deepen_subtitle: "Si necesitas profundizar o avanzar en tu proceso, estoy aquí para acompañarte.",
+        deepen_text: "Puedes hacerlo mediante:",
+        deepen_bullet_1: "sesiones individuales de Mindfulness",
+        deepen_bullet_2: "programa de Mindfulness",
+        deepen_whatsapp_btn: "Hablar por WhatsApp"
       },
       en: {
         lang_title: "Return to your serenity",
@@ -1172,7 +1265,17 @@
         help_title: "Mindfulness Consultation – José Manuel",
         help_subtitle: "If you need to deepen your practice, resolve a blockage, or move forward in your process, I am here to support you.",
         help_text: "You can book an individual Mindfulness and emotional regulation session (conducted in Spanish). Click below to contact me directly.",
-        help_whatsapp_btn: "Contact via WhatsApp"
+        help_whatsapp_btn: "Contact via WhatsApp",
+        practice_end_title: "Well done!",
+        practice_end_subtitle: "Thank yourself for these minutes you've dedicated to yourself.",
+        btn_deepen: "I want to deepen further",
+        btn_back_home: "🏠 Back to home",
+        deepen_title: "💬 NEXT STEP",
+        deepen_subtitle: "If you need to deepen or advance in your process, I am here to support you.",
+        deepen_text: "You can do so through:",
+        deepen_bullet_1: "individual Mindfulness sessions",
+        deepen_bullet_2: "Mindfulness program",
+        deepen_whatsapp_btn: "Chat via WhatsApp"
       }
     };
 
@@ -1316,7 +1419,12 @@
     }
 
     function finish() {
-      show("eval");
+      if (state === "practice") {
+        trackExerciseComplete(state);
+        show("practice-end");
+      } else {
+        show("eval");
+      }
     }
 
     // Lógica secuencial para Tristeza
@@ -1478,6 +1586,8 @@
       let history = JSON.parse(localStorage.getItem("serenity_history") || "[]");
       history.unshift(record);
       localStorage.setItem("serenity_history", JSON.stringify(history));
+
+      trackExerciseComplete(state);
     }
 
     function renderHistory() {
@@ -1572,7 +1682,13 @@
     }
 
     function goHelp() {
+      trackHelpRequest("eval");
       show("help-screen");
+    }
+
+    function goDeepen() {
+      trackHelpRequest("practice_end");
+      show("deepen-screen");
     }
 
     function show(id) {
@@ -1590,6 +1706,23 @@
       }
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
+
+      // Track screen views
+      let screenName = null;
+      if (id === "home") {
+        screenName = "inicio";
+      } else if (id === "stop") {
+        screenName = "ejercicio_1";
+      } else if (id.startsWith("tool-")) {
+        screenName = "ejercicio_2";
+      } else if (id === "eval") {
+        screenName = "resultado";
+      } else if (id === "end" || id === "practice-end") {
+        screenName = "final";
+      }
+      if (screenName) {
+        trackScreenView(screenName);
+      }
     }
   </script>
   <script>
